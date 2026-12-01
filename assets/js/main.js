@@ -9,13 +9,11 @@
  * - Add to Calendar (.ics) & Web Share
  */
 document.addEventListener('DOMContentLoaded', function () {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     // 1. Initialize AOS
-    if (typeof AOS !== 'undefined' && !prefersReduced) {
+    if (typeof AOS !== 'undefined') {
         document.body.classList.add('aos-enabled');
         AOS.init({
-            duration: 850,
+            duration: 900,
             once: true,
             offset: 40,
             easing: 'ease-out-cubic'
@@ -25,12 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 2. GSAP ScrollTrigger Animations
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReduced) {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
         // Hero parallax avatars
         gsap.to('.hero-parallax', {
-            yPercent: -10,
+            yPercent: -12,
             ease: 'none',
             scrollTrigger: {
                 trigger: '#section-hero',
@@ -44,13 +42,29 @@ document.addEventListener('DOMContentLoaded', function () {
         gsap.utils.toArray('.timeline-item').forEach((item) => {
             gsap.from(item, {
                 opacity: 0,
-                y: 35,
-                duration: 0.7,
+                y: 40,
+                scale: 0.96,
+                duration: 0.75,
                 immediateRender: false,
                 ease: 'power2.out',
                 scrollTrigger: {
                     trigger: item,
                     start: 'top 88%',
+                    once: true
+                }
+            });
+        });
+
+        // Royal cards subtle scroll reveal
+        gsap.utils.toArray('.royal-card').forEach((card) => {
+            gsap.from(card, {
+                y: 24,
+                duration: 0.65,
+                immediateRender: false,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
                     once: true
                 }
             });
@@ -64,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
             container: lottieContainer,
             renderer: 'svg',
             loop: true,
-            autoplay: !prefersReduced,
+            autoplay: true,
             path: lottieContainer.dataset.lottieUrl
         });
     }
@@ -109,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 5. Falling Petals (GPU transform only)
     const petalsBox = document.getElementById('petals-container');
-    if (petalsBox && !prefersReduced) {
+    if (petalsBox) {
         const colors = ['#E8B4B8', '#C9A227', '#f7d6d9', '#6B0F1A'];
         const count = window.innerWidth < 640 ? 12 : 20;
 
@@ -193,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     rsvpForm.classList.add('hidden');
                     if (successBox) {
                         successBox.classList.remove('hidden');
-                        if (typeof gsap !== 'undefined' && !prefersReduced) {
+                        if (typeof gsap !== 'undefined') {
                             gsap.from(successBox, { scale: 0.85, opacity: 0, duration: 0.5, ease: 'back.out(1.7)' });
                         }
                     }

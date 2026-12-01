@@ -67,6 +67,10 @@
         <div class="envelope-body">
             <div class="envelope-flap"></div>
             <div class="envelope-card">
+                <div class="envelope-card-cover">
+                    <span class="text-xs uppercase tracking-[0.25em] mb-1">✦ Royal ✦</span>
+                    <span class="font-script text-3xl">Invitation</span>
+                </div>
                 <p class="text-xs uppercase tracking-[0.25em] text-[var(--color-maroon)] font-semibold mb-1">
                     <%= saveDateLbl %>
                 </p>
@@ -96,6 +100,10 @@
 
 <!-- Floating Top Controls -->
 <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button id="replay-intro-btn" type="button" title="Replay Opening Animation"
+       class="px-3 py-1.5 rounded-full text-xs font-semibold shadow-md border border-[var(--color-gold)] bg-[var(--color-ivory)]/95 text-[var(--color-maroon)] hover:bg-[var(--color-gold)] hover:text-white transition">
+        ✦ Replay Intro
+    </button>
     <a href="?<%= token ? 'token=' + encodeURIComponent(token) + '&' : '' %>lang=<%= lang === 'en' ? 'bn' : 'en' %>"
        class="px-3 py-1.5 rounded-full text-xs font-semibold shadow-md border border-[var(--color-gold)] bg-[var(--color-ivory)]/95 text-[var(--color-maroon)] hover:bg-[var(--color-gold)] hover:text-white transition">
         <%= lang === 'en' ? 'বাংলা' : 'English' %>
