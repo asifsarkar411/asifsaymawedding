@@ -98,7 +98,7 @@
 <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
     <a href="?<%= token ? 'token=' + encodeURIComponent(token) + '&' : '' %>lang=<%= lang === 'en' ? 'bn' : 'en' %>"
        class="px-3 py-1.5 rounded-full text-xs font-semibold shadow-md border border-[var(--color-gold)] bg-[var(--color-ivory)]/95 text-[var(--color-maroon)] hover:bg-[var(--color-gold)] hover:text-white transition">
-        <%= lang === 'en' ? 'বাংলা' : 'English' ?>
+        <%= lang === 'en' ? 'বাংলা' : 'English' %>
     </a>
     <% if (settings.bg_music_url) { %>
     <button id="music-toggle-btn" type="button" aria-label="Toggle Background Music"
@@ -193,7 +193,7 @@
                 <%= lang === 'bn' ? 'বর ও কনে' : 'The Happy Couple' %>
             </p>
             <h2 class="font-script text-4xl sm:text-5xl text-[var(--color-maroon)] mt-1">
-                <%= lang === 'bn' ? 'আমাদের পরিচিতি' : 'Bride & Groom' ?>
+                <%= lang === 'bn' ? 'আমাদের পরিচিতি' : 'Bride & Groom' %>
             </h2>
         </div>
 
@@ -247,7 +247,7 @@
                 <%= lang === 'bn' ? 'আমাদের যাত্রা' : 'Our Journey' %>
             </p>
             <h2 class="font-script text-4xl sm:text-5xl text-[var(--color-maroon)] mt-1">
-                <%= lang === 'bn' ? 'ভালোবাসার গল্প' : 'Love Story Timeline' ?>
+                <%= lang === 'bn' ? 'ভালোবাসার গল্প' : 'Love Story Timeline' %>
             </h2>
         </div>
 
@@ -284,7 +284,7 @@
                 <%= lang === 'bn' ? 'অনুষ্ঠানসূচি' : 'Celebrations' %>
             </p>
             <h2 class="font-script text-4xl sm:text-5xl text-[var(--color-maroon)] mt-1">
-                <%= lang === 'bn' ? 'বিবাহের অনুষ্ঠানসমূহ' : 'Wedding Events' ?>
+                <%= lang === 'bn' ? 'বিবাহের অনুষ্ঠানসমূহ' : 'Wedding Events' %>
             </h2>
         </div>
 
@@ -323,7 +323,7 @@
             </h2>
         </div>
 
-        <div class="grid <%= venues.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2' ?> gap-8">
+        <div class="grid <%= venues.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2' %> gap-8">
             <% venues.forEach((v) => { const maps = getVenueMapLinks(v); %>
             <div class="royal-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up">
                 <% if (v.image_url) { %>
@@ -348,11 +348,11 @@
                     <div class="mt-5 flex flex-wrap gap-3">
                         <a href="<%= maps.open %>" target="_blank" rel="noopener"
                            class="flex-1 text-center px-4 py-2.5 rounded-lg border border-[var(--color-maroon)] text-[var(--color-maroon)] text-sm font-semibold hover:bg-[var(--color-maroon)] hover:text-white transition">
-                            <%= lang === 'bn' ? 'ম্যাপে দেখুন' : 'Open in Google Maps' ?>
+                            <%= lang === 'bn' ? 'ম্যাপে দেখুন' : 'Open in Google Maps' %>
                         </a>
                         <a href="<%= maps.directions %>" target="_blank" rel="noopener"
                            class="flex-1 text-center px-4 py-2.5 rounded-lg bg-[var(--color-maroon)] text-[var(--color-ivory)] text-sm font-semibold hover:opacity-90 transition">
-                            <%= lang === 'bn' ? 'দিকনির্দেশনা' : 'Get Directions' ?>
+                            <%= lang === 'bn' ? 'দিকনির্দেশনা' : 'Get Directions' %>
                         </a>
                     </div>
                 </div>
@@ -368,7 +368,7 @@
                 <%= lang === 'bn' ? 'স্মৃতির অ্যালবাম' : 'Cherished Moments' %>
             </p>
             <h2 class="font-script text-4xl sm:text-5xl text-[var(--color-maroon)] mt-1">
-                <%= lang === 'bn' ? 'ফটো গ্যালারি' : 'Royal Gallery' ?>
+                <%= lang === 'bn' ? 'ফটো গ্যালারি' : 'Royal Gallery' %>
             </h2>
         </div>
 
@@ -476,7 +476,7 @@
 
                     <button id="rsvp-submit-btn" type="submit"
                             class="w-full py-3 rounded-lg bg-[var(--color-maroon)] text-[var(--color-ivory)] font-semibold tracking-wider uppercase text-sm hover:opacity-95 shadow-lg transition">
-                        <%= lang === 'bn' ? 'নিশ্চিত করুন' : 'Confirm Attendance' ?>
+                        <%= lang === 'bn' ? 'নিশ্চিত করুন' : 'Confirm Attendance' %>
                     </button>
                 </form>
 
@@ -486,7 +486,7 @@
                         <%= lang === 'bn' ? 'অসংখ্য ধন্যবাদ!' : 'Thank You!' %>
                     </h3>
                     <p class="text-sm">
-                        <%= lang === 'bn' ? 'আপনার উপস্থিতির তথ্য সফলভাবে গৃহীত হয়েছে।' : 'Your RSVP has been joyfully recorded. We cannot wait to celebrate with you!' ?>
+                        <%= lang === 'bn' ? 'আপনার উপস্থিতির তথ্য সফলভাবে গৃহীত হয়েছে।' : 'Your RSVP has been joyfully recorded. We cannot wait to celebrate with you!' %>
                     </p>
                 </div>
             <% } %>
@@ -535,7 +535,7 @@
             <button id="share-invite-btn" type="button"
                     data-text="<%= seoTitle %>"
                     class="px-4 py-2 rounded-full border border-[var(--color-ivory)]/50 text-[var(--color-ivory)] text-xs font-semibold uppercase tracking-wider hover:bg-white/10 transition">
-                <%= lang === 'bn' ? 'শেয়ার করুন' : 'Share' ?>
+                <%= lang === 'bn' ? 'শেয়ার করুন' : 'Share' %>
             </button>
         </div>
 
