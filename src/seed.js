@@ -235,6 +235,36 @@ async function ensureSeeded(db) {
     ]);
   }
 
+  const galleryCount = await db.collection('gallery').countDocuments();
+  if (galleryCount === 0) {
+    await db.collection('gallery').insertMany([
+      {
+        image_url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
+        caption: 'Royal Engagement Portrait',
+        sort_order: 1,
+        created_at: new Date(),
+      },
+      {
+        image_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+        caption: 'Golden Hour Promise',
+        sort_order: 2,
+        created_at: new Date(),
+      },
+      {
+        image_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+        caption: 'Timeless Celebration',
+        sort_order: 3,
+        created_at: new Date(),
+      },
+      {
+        image_url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
+        caption: 'Together Forever',
+        sort_order: 4,
+        created_at: new Date(),
+      },
+    ]);
+  }
+
   seededOnce = true;
 }
 
