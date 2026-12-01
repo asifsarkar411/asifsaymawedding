@@ -1,14 +1,16 @@
 {
   "version": 2,
   "functions": {
-    "index.php": { "runtime": "vercel-php@0.7.1" },
-    "rsvp_submit.php": { "runtime": "vercel-php@0.7.1" },
-    "admin/*.php": { "runtime": "vercel-php@0.7.1" }
+    "api/*.php": { "runtime": "vercel-php@0.7.1" }
   },
   "routes": [
     { "src": "^/(config|includes)/.*", "status": 403 },
     { "src": "^/database\\.sql$", "status": 403 },
-    { "src": "^/invite/([A-Za-z0-9_-]+)/?$", "dest": "/index.php?token=$1" },
-    { "handle": "filesystem" }
+    { "src": "^/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "^/invite/([A-Za-z0-9_-]+)/?$", "dest": "/api/index.php?route=index.php&token=$1" },
+    { "src": "^/rsvp_submit\\.php$", "dest": "/api/index.php?route=rsvp_submit.php" },
+    { "src": "^/admin/?$", "dest": "/api/index.php?route=admin/index.php" },
+    { "src": "^/admin/([A-Za-z0-9_-]+\\.php)$", "dest": "/api/index.php?route=admin/$1" },
+    { "src": "^/(index\\.php)?$", "dest": "/api/index.php?route=index.php" }
   ]
 }
