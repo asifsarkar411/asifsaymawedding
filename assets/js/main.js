@@ -13,12 +13,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 1. Initialize AOS
     if (typeof AOS !== 'undefined' && !prefersReduced) {
+        document.body.classList.add('aos-enabled');
         AOS.init({
             duration: 850,
             once: true,
-            offset: 60,
+            offset: 40,
             easing: 'ease-out-cubic'
         });
+    } else {
+        document.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
     }
 
     // 2. GSAP ScrollTrigger Animations
@@ -38,15 +41,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         // Timeline items stagger
-        gsap.utils.toArray('.timeline-item').forEach((item, idx) => {
+        gsap.utils.toArray('.timeline-item').forEach((item) => {
             gsap.from(item, {
                 opacity: 0,
                 y: 35,
                 duration: 0.7,
+                immediateRender: false,
                 ease: 'power2.out',
                 scrollTrigger: {
                     trigger: item,
-                    start: 'top 85%',
+                    start: 'top 88%',
                     once: true
                 }
             });

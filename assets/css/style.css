@@ -310,6 +310,12 @@ body.lang-bn {
     }
 }
 
+/* Fallback: keep [data-aos] visible unless JS has initialized AOS */
+body:not(.aos-enabled) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
 /* Reduced Motion Accessibility Fallback */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -317,6 +323,10 @@ body.lang-bn {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
     }
     #intro-overlay {
         display: none !important;

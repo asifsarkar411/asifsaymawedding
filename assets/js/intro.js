@@ -68,7 +68,11 @@
             siteWrapper.style.opacity = '1';
         }
         if (typeof AOS !== 'undefined') {
-            AOS.refresh();
+            if (typeof AOS.refreshHard === 'function') {
+                AOS.refreshHard();
+            } else {
+                AOS.refresh();
+            }
         }
     }
 
