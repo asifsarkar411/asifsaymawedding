@@ -1,0 +1,77 @@
+<%- include('partials/header') %>
+
+<div class="grid lg:grid-cols-3 gap-6">
+    <form method="POST" action="/admin/events" class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-3 h-fit">
+        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+        <input type="hidden" name="action" value="save">
+        <input type="hidden" name="id" value="<%= editItem ? editItem._id : '' %>">
+        <h3 class="text-lg font-bold text-[#6B0F1A]"><%= editItem ? 'Edit Event' : 'Add Event' %></h3>
+
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Event Title (EN)</label>
+            <input type="text" name="title" required value="<%= editItem ? editItem.title : '' %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Event Title (BN)</label>
+            <input type="text" name="title_bn" value="<%= editItem ? (editItem.title_bn || '') : '' %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Date</label>
+                <input type="text" name="event_date" required value="<%= editItem ? editItem.event_date : '' %>" placeholder="December 25, 2026" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Time</label>
+                <input type="text" name="event_time" required value="<%= editItem ? editItem.event_time : '' %>" placeholder="6:30 PM" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Dress Code (EN)</label>
+            <input type="text" name="dress_code" required value="<%= editItem ? editItem.dress_code : '' %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Dress Code (BN)</label>
+            <input type="text" name="dress_code_bn" value="<%= editItem ? (editItem.dress_code_bn || '') : '' %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Description (EN)</label>
+            <textarea name="description" rows="2" class="w-full px-3 py-2 border rounded-lg"><%= editItem ? (editItem.description || '') : '' %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Description (BN)</label>
+            <textarea name="description_bn" rows="2" class="w-full px-3 py-2 border rounded-lg"><%= editItem ? (editItem.description_bn || '') : '' %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Sort Order</label>
+            <input type="number" name="sort_order" value="<%= editItem ? editItem.sort_order : 0 %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div class="flex gap-2 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#6B0F1A] text-white text-sm font-semibold">Save Event</button>
+            <% if (editItem) { %><a href="/admin/events" class="px-4 py-2.5 rounded-lg border text-sm">Cancel</a><% } %>
+        </div>
+    </form>
+
+    <div class="lg:col-span-2 bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-[#6B0F1A]">Scheduled Events</h3>
+        <% items.forEach((ev) => { %>
+        <div class="p-4 rounded-lg border border-slate-200 flex items-start justify-between gap-4">
+            <div>
+                <h4 class="font-bold text-slate-800"><%= ev.title %></h4>
+                <p class="text-xs font-semibold text-amber-700 mt-0.5"><%= ev.event_date %> • <%= ev.event_time %></p>
+                <p class="text-xs text-slate-500 mt-1">Dress Code: <%= ev.dress_code %></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="?edit=<%= ev._id %>" class="text-xs font-semibold text-blue-600 hover:underline">Edit</a>
+                <form method="POST" action="/admin/events" onsubmit="return confirm('Delete this event?');">
+                    <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="<%= ev._id %>">
+                    <button type="submit" class="text-xs font-semibold text-red-600 hover:underline">Delete</button>
+                </form>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

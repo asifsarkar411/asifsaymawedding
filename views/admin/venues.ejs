@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<div class="grid md:grid-cols-2 gap-6">
+    <% venues.forEach((v) => { %>
+    <form method="POST" action="/admin/venues" enctype="multipart/form-data" class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+        <input type="hidden" name="venue_key" value="<%= v.venue_key %>">
+
+        <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-[#6B0F1A] uppercase"><%= v.venue_key.replace('_', ' ') %></h3>
+            <% if (v.image_url) { %>
+            <img src="<%= v.image_url %>" alt="" class="w-16 h-12 rounded object-cover border">
+            <% } %>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Venue Photo (max 2MB)</label>
+            <input type="file" name="image" accept="image/*" class="w-full text-sm">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Name (EN)</label>
+                <input type="text" name="name" required value="<%= v.name %>" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Name (BN)</label>
+                <input type="text" name="name_bn" value="<%= v.name_bn || '' %>" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Date &amp; Time</label>
+            <input type="text" name="event_datetime" required value="<%= v.event_datetime %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Address (EN)</label>
+            <textarea name="address" rows="2" required class="w-full px-3 py-2 border rounded-lg"><%= v.address %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Address (BN)</label>
+            <textarea name="address_bn" rows="2" class="w-full px-3 py-2 border rounded-lg"><%= v.address_bn || '' %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Description (EN)</label>
+            <textarea name="description" rows="2" class="w-full px-3 py-2 border rounded-lg"><%= v.description || '' %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Description (BN)</label>
+            <textarea name="description_bn" rows="2" class="w-full px-3 py-2 border rounded-lg"><%= v.description_bn || '' %></textarea>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border space-y-3">
+            <p class="text-xs font-bold text-slate-700">Google Maps (Paste Embed URL/iframe OR Latitude &amp; Longitude)</p>
+            <div>
+                <label class="block text-xs text-slate-600 mb-1">Embed URL or &lt;iframe&gt;</label>
+                <input type="text" name="map_embed_url" value="<%= v.map_embed_url || '' %>" placeholder="https://www.google.com/maps/embed?..." class="w-full px-3 py-2 border rounded-lg text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-slate-600 mb-1">Latitude</label>
+                    <input type="text" name="latitude" value="<%= v.latitude || '' %>" placeholder="23.7925" class="w-full px-3 py-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-600 mb-1">Longitude</label>
+                    <input type="text" name="longitude" value="<%= v.longitude || '' %>" placeholder="90.4078" class="w-full px-3 py-2 border rounded-lg text-sm">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#6B0F1A] text-white text-sm font-semibold">
+            Save <%= v.venue_key.replace('_', ' ') %>
+        </button>
+    </form>
+    <% }); %>
+</div>
+
+<%- include('partials/footer') %>

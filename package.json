@@ -1,0 +1,17 @@
+{
+  "name": "royal-wedding-invitation",
+  "version": "1.0.0",
+  "description": "Luxury Animated Wedding Invitation & Admin Panel (Node.js + Express + MongoDB Atlas + Vercel)",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

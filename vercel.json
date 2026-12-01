@@ -1,16 +1,7 @@
 {
   "version": 2,
-  "functions": {
-    "api/*.php": { "runtime": "vercel-php@0.7.1" }
-  },
-  "routes": [
-    { "src": "^/(config|includes)/.*", "status": 403 },
-    { "src": "^/database\\.sql$", "status": 403 },
-    { "src": "^/assets/(.*)", "dest": "/assets/$1" },
-    { "src": "^/invite/([A-Za-z0-9_-]+)/?$", "dest": "/api/index.php?route=index.php&token=$1" },
-    { "src": "^/rsvp_submit\\.php$", "dest": "/api/index.php?route=rsvp_submit.php" },
-    { "src": "^/admin/?$", "dest": "/api/index.php?route=admin/index.php" },
-    { "src": "^/admin/([A-Za-z0-9_-]+\\.php)$", "dest": "/api/index.php?route=admin/$1" },
-    { "src": "^/(index\\.php)?$", "dest": "/api/index.php?route=index.php" }
+  "rewrites": [
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/(.*)", "destination": "/api/index.js" }
   ]
 }

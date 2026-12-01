@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<div class="grid md:grid-cols-2 gap-6">
+    <% rows.forEach((c) => { %>
+    <form method="POST" action="/admin/couple" enctype="multipart/form-data" class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+        <input type="hidden" name="role" value="<%= c.role %>">
+        <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-[#6B0F1A] capitalize"><%= c.role %> Details</h3>
+            <% if (c.photo_url) { %>
+            <img src="<%= c.photo_url %>" alt="" class="w-12 h-12 rounded-full object-cover border">
+            <% } %>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Photo (max 2MB)</label>
+            <input type="file" name="photo" accept="image/*" class="w-full text-sm">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Name (EN)</label>
+                <input type="text" name="name" required value="<%= c.name %>" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Name (BN)</label>
+                <input type="text" name="name_bn" value="<%= c.name_bn || '' %>" class="w-full px-3 py-2 border rounded-lg">
+            </div>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Bio (EN)</label>
+            <textarea name="bio" rows="3" class="w-full px-3 py-2 border rounded-lg"><%= c.bio %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Bio (BN)</label>
+            <textarea name="bio_bn" rows="3" class="w-full px-3 py-2 border rounded-lg"><%= c.bio_bn || '' %></textarea>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Family Details (EN)</label>
+            <input type="text" name="family_details" value="<%= c.family_details %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Family Details (BN)</label>
+            <input type="text" name="family_details_bn" value="<%= c.family_details_bn || '' %>" class="w-full px-3 py-2 border rounded-lg">
+        </div>
+
+        <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#6B0F1A] text-white text-sm font-semibold">
+            Save <%= c.role.charAt(0).toUpperCase() + c.role.slice(1) %>
+        </button>
+    </form>
+    <% }); %>
+</div>
+
+<%- include('partials/footer') %>
